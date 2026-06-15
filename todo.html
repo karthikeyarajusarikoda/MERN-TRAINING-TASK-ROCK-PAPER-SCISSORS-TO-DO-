@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+    <h2>To-Do List</h2>
+
+    <input type="text" id="taskInput" placeholder="Type here..." onkeydown="checkKey(event)">
+
+    <ul id="myList"></ul>
+
+    <script>
+        function checkKey(event) {
+            if (event.key === "Enter") {
+                
+                let input = document.getElementById("taskInput");
+                let taskText = input.value;
+
+                if (taskText !== "") {
+                    
+                    let newItem = document.createElement("li");
+                    newItem.textContent = taskText + " ";
+
+                    let deleteButton = document.createElement("button");
+                    deleteButton.textContent = "Delete";
+                    deleteButton.onclick = function() {
+                        newItem.remove();
+                    };
+
+                    newItem.appendChild(deleteButton);
+
+                    document.getElementById("myList").appendChild(newItem);
+
+                    input.value = "";
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>

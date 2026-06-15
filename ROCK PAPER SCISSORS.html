@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rock Paper Scissors</title>
+</head>
+<body>
+
+    <h2>Rock Paper Scissors Game</h2>
+
+    <button onclick="play('rock')">Rock</button>
+    <button onclick="play('paper')">Paper</button>
+    <button onclick="play('scissors')">Scissors</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        function play(userChoice) {
+
+            let choices = ["rock", "paper", "scissors"];
+
+            let randomIndex = Math.floor(Math.random() * 3);
+            let computerChoice = choices[randomIndex];
+
+            let result = "";
+
+            if (userChoice === computerChoice) {
+                result = "It's a Draw!";
+            }
+            else if (
+                (userChoice === "rock" && computerChoice === "scissors") ||
+                (userChoice === "paper" && computerChoice === "rock") ||
+                (userChoice === "scissors" && computerChoice === "paper")
+            ) {
+                result = "You Win!";
+            }
+            else {
+                result = "You Lose!";
+            }
+
+            document.getElementById("result").innerHTML =
+                "Your Choice: " + userChoice + "<br>" +
+                "Computer Choice: " + computerChoice + "<br>" +
+                result;
+        }
+    </script>
+
+</body>
+</html>
